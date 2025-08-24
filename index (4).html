@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Montage de Calques Photos – Real Madrid</title>
+
+  <!-- Google Fonts (preconnect + import) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+
+  <!-- Feuille de style (corrigé: styles.css) -->
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="color-scheme" content="light dark" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">🏆</span>
+        <h1 class="brand-title">Montage Photo Real Madrid</h1>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="btn icon-btn" aria-label="Basculer le thème">
+          <span class="icon">🌓</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="progress-wrap" aria-hidden="true">
+      <div id="progressBar" class="progress-bar" style="width:0%"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Colonne gauche: paramètres -->
+    <section class="controls-grid">
+      <div class="card">
+        <h2 class="card-title">Texte personnalisé</h2>
+        <div class="form-field">
+          <label for="customText">Équipe adverse</label>
+          <input type="text" id="customText" placeholder="Ex: FC Barcelona, Liverpool FC..." inputmode="text" />
+          <p class="field-hint">S’affichera: “Real Madrid VS …”</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Formation</h2>
+        <div class="formation-choice" role="radiogroup" aria-label="Choisir la formation">
+          <label class="chip">
+            <input type="radio" name="formation" value="4-3-3" checked />
+            <span>4-3-3</span>
+          </label>
+          <label class="chip">
+            <input type="radio" name="formation" value="4-4-2" />
+            <span>4-4-2</span>
+          </label>
+        </div>
+        <p class="field-hint">Sélectionne une formation, puis assigne les joueurs à chaque poste.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Gestion des joueurs (11 titulaires)</h2>
+        <div id="layersList" class="layers-list" aria-live="polite"></div>
+      </div>
+
+      <aside class="actions-card card">
+        <h2 class="card-title">Actions</h2>
+        <div class="actions">
+          <button id="refreshBtn" class="btn btn-success">🔄 Actualiser</button>
+          <button id="downloadBtn" class="btn btn-primary">📥 Télécharger</button>
+        </div>
+        <div class="note">Astuce: utilise montage.diagnostic() dans la console pour le debug.</div>
+      </aside>
+    </section>
+
+    <!-- Colonne droite: aperçu -->
+    <section class="preview">
+      <div class="card">
+        <div class="preview-header">
+          <h2 class="card-title">Aperçu</h2>
+          <div class="preview-tools">
+            <label class="zoom">
+              <span>Zoom</span>
+              <input id="zoomRange" type="range" min="0.4" max="1" step="0.02" value="1" />
+            </label>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas"></canvas>
+        </div>
+
+        <div id="status" class="sr-only" aria-live="polite">Initialisation…</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toasts -->
+  <div id="toasts" class="toasts" aria-live="assertive" aria-atomic="true"></div>
+
+  <footer class="app-footer">
+    <p>© 2025 Montage Real Madrid • Démo</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
